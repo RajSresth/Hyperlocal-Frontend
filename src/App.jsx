@@ -1,11 +1,8 @@
-import React from 'react'
-import AppRouting from './routes/AppRouting'
-
+import React from "react";
+import AppRouting from "./routes/AppRouting";
 
 const App = () => {
-  return (
-   <AppRouting/>
-  )
-}
+  return <AppRouting />;
+};
 
-export default App
+export default App;

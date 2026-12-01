@@ -1,24 +1,29 @@
-import React from 'react'
-import { BrowserRouter,Routes, Route } from 'react-router-dom'
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import RootLayout from './RootLayout'
+import RootLayout from "./RootLayout";
 
-// Pages
-import Login from '../pages/Login'
-import Signup from '../pages/Signup'
-import ForgotPassword from '../pages/ForgotPassword'
+// Auth Pages
+import Login from "../pages/auth/Login";
+import Signup from "../pages/auth/Signup";
+import ForgotPassword from "../pages/auth/ForgotPassword";
+
+// Customer Pages
+import Home from "../pages/customer/Home";
 
 const AppRouting = () => {
   return (
     <BrowserRouter>
-        <Routes>
-            <Route path="/" element={<RootLayout/>}></Route>
-            <Route path="/login" element={<Login/>} />
-            <Route path="/register" element={<Signup/>} />
-            <Route path="/forgot-password" element={<ForgotPassword/>} />
-        </Routes>
+      <Routes>
+        <Route path="/" element={<RootLayout />}>
+          <Route index element={<Home />} />
+        </Route>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Signup />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+      </Routes>
     </BrowserRouter>
-  )
-}
+  );
+};
 
-export default AppRouting
+export default AppRouting;

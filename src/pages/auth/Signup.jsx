@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
-import api from "../api/axiosInstance";
-import { ENDPOINTS } from "../api/endpoints";
+import api from "../../api/axiosInstance";
+import { ENDPOINTS } from "../../api/endpoints";
 import { Link } from "react-router-dom";
 
 const Signup = () => {

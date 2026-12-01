@@ -1,9 +1,9 @@
 import { useState } from "react";
-import api from "../api/axiosInstance";
-import { ENDPOINTS } from "../api/endpoints";
+import api from "../../api/axiosInstance";
+import { ENDPOINTS } from "../../api/endpoints";
 import { FaArrowLeft } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
-import useCountdown from "../hooks/useCountdown";
+import useCountdown from "../../hooks/useCountdown";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 
 const ForgotPassword = () => {
