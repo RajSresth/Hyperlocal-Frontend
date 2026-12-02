@@ -7,8 +7,11 @@ import {
   FiUser,
   FiMenu,
 } from "react-icons/fi";
+import useCurrentLocation from "../../hooks/useCurrentLocation";
 
 const Header = () => {
+  const { address, loading, error, retry } = useCurrentLocation();
+
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
       {/* Top delivery information */}
@@ -29,13 +32,21 @@ const Header = () => {
           </Link>
 
           {/* Location */}
-          <button className="hidden md:flex items-center gap-2 text-left hover:bg-gray-50 p-2 rounded-lg">
+          <button
+            onClick={retry}
+            className="hidden md:flex items-center gap-2 text-left hover:cursor-pointer hover:bg-gray-50 p-2 rounded-lg"
+          >
             <FiMapPin className="text-secondary text-xl" />
-            <div>
+            <div className="max-w-55 truncate">
               <p className="text-xs text-gray-500">Deliver to</p>
               <p className="text-sm font-semibold text-gray-800">
-                Select your location
+                {loading
+                  ? "Detecting location..."
+                  : address || "Select your location"}
               </p>
+              {error && (
+                <p className="text-xs text-red-500 truncate">{error}</p>
+              )}
             </div>
           </button>
 
