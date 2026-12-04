@@ -8,7 +8,7 @@ import {
   FiMenu,
 } from "react-icons/fi";
 import useCurrentLocation from "../../hooks/useCurrentLocation";
-
+import SearchBar from "../products/SearchBar.jsx";
 const Header = () => {
   const { address, loading, error, retry } = useCurrentLocation();
 
@@ -51,17 +51,8 @@ const Header = () => {
           </button>
 
           {/* Search */}
-          <div className="hidden sm:flex flex-1 max-w-xl items-center border border-gray-200 rounded-xl px-4 py-3 focus-within:border-secondary">
-            <FiSearch className="text-gray-400 text-xl" />
-            <input
-              type="text"
-              placeholder="Search products, stores..."
-              className="w-full outline-none px-3 text-sm text-gray-700"
-            />
-            <button className="bg-primary hover:cursor-pointer text-white px-4 py-2 rounded-lg text-sm hover:bg-secondary">
-              Search
-            </button>
-          </div>
+          {/* Desktop Search */}
+          <SearchBar className="hidden sm:block flex-1 max-w-xl" />
 
           {/* Actions */}
           <div className="flex items-center gap-3 sm:gap-5">

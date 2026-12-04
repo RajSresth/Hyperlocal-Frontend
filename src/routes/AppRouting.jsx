@@ -10,6 +10,7 @@ import ForgotPassword from "../pages/auth/ForgotPassword";
 
 // Customer Pages
 import Home from "../pages/customer/Home";
+import Products from "../pages/customer/Products";
 
 const AppRouting = () => {
   return (
@@ -17,6 +18,7 @@ const AppRouting = () => {
       <Routes>
         <Route path="/" element={<RootLayout />}>
           <Route index element={<Home />} />
+          <Route path="/products" element={<Products/>}/>
         </Route>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Signup />} />
